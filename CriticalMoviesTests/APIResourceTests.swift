@@ -18,7 +18,7 @@ class APIResourceTests: XCTestCase {
         XCTAssertEqual(resource.host, "api.nytimes.com", "API resource host")
         XCTAssertEqual(resource.offset, offset, "Critics Pick resource offset")
         
-        XCTAssertEqual(resource.url, URL(string: "https://api.nytimes.com/svc/search/v2/articlesearch.json?api-key=\(apiKey)&fq=section_name:Movies%20AND%20type_of_material:Review%20AND%20kicker:%20(Critic%E2%80%99s%20Pick)&sort=newest&page=0"), "Critics Pick resource URL string"
+        XCTAssertEqual(resource.url, URL(string: "https://api.nytimes.com/svc/search/v2/articlesearch.json?api-key=\(apiKey)&fq=section.name:Movies%20AND%20typeOfMaterials:Review%20AND%20kicker:%20(Critic%E2%80%99s%20Pick)&sort=newest&page=0"), "Critics Pick resource URL string"
         )
         
     }
@@ -32,7 +32,7 @@ class APIResourceTests: XCTestCase {
         XCTAssertEqual(resource.offset, offset, "Search resource offset")
         XCTAssertEqual(resource.searchQuery, nil, "Search resource search query")
         
-        XCTAssertEqual(resource.url,URL(string: "https://api.nytimes.com/svc/search/v2/articlesearch.json?api-key=\(apiKey)&fq=section_name:Movies%20AND%20type_of_material:Review&sort=newest&page=0"), "Search resource URL string"
+        XCTAssertEqual(resource.url,URL(string: "https://api.nytimes.com/svc/search/v2/articlesearch.json?api-key=\(apiKey)&fq=section.name:Movies%20AND%20typeOfMaterials:Review&sort=newest&page=0"), "Search resource URL string"
         )
     }
     
@@ -45,7 +45,7 @@ class APIResourceTests: XCTestCase {
         XCTAssertEqual(resource.offset, offset, "Search resource offset")
         XCTAssertEqual(resource.searchQuery, "Year", "Search resource search query")
         
-        XCTAssertEqual(resource.url,URL(string: "https://api.nytimes.com/svc/search/v2/articlesearch.json?api-key=\(apiKey)&fq=section_name:Movies%20AND%20type_of_material:Review&sort=newest&page=3&q=Year"), "Search resource URL string"
+        XCTAssertEqual(resource.url,URL(string: "https://api.nytimes.com/svc/search/v2/articlesearch.json?api-key=\(apiKey)&fq=section.name:Movies%20AND%20typeOfMaterials:Review&sort=newest&page=3&q=Year"), "Search resource URL string"
         )
     }
     

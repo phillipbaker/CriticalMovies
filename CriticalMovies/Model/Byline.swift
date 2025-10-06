@@ -8,25 +8,9 @@
 import Foundation
 
 struct Byline: Decodable {
-    let authors: [Author]
-    
-    func mapToAuthors() -> String {
-        return authors
-            .compactMap { $0.firstName + " " + $0.lastName }
-            .joined(separator: ", ")
-    }
+    let author: String
     
     enum CodingKeys: String, CodingKey {
-        case authors = "person"
-    }
-}
-
-struct Author: Decodable {
-    let firstName: String
-    let lastName: String
-    
-    enum CodingKeys: String, CodingKey {
-        case firstName = "firstname"
-        case lastName = "lastname"
+        case author = "original"
     }
 }

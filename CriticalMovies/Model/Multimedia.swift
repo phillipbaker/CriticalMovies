@@ -8,22 +8,13 @@
 import Foundation
 
 struct Multimedia: Decodable {
-    let imageWidth: Int
-    let path: String
-    
-    func mapPathToURL() -> String {
-        return "https://nytimes.com/" + path
-    }
+    let image: ArticleImage
     
     enum CodingKeys: String, CodingKey {
-        case imageWidth = "width"
-        case path = "url"
+        case image = "default"
     }
-    
-    static func mapLargestImage(from multimedia: [Multimedia?]) -> Multimedia? {
-        return multimedia
-            .compactMap { $0 }
-            .sorted(by: { $0.imageWidth > $1.imageWidth })
-            .first
-    }
+}
+
+struct ArticleImage: Decodable {
+    let url: String
 }

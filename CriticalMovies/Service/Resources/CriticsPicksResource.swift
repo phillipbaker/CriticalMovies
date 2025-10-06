@@ -9,7 +9,7 @@ import Foundation
 
 struct CriticsPicksResource: ArticleSearchResource {    
     var queryItems: [(String, String?)] {[
-        ("fq", "section_name:Movies AND type_of_material:Review AND kicker: \("(Critic’s Pick)")"),
+        ("fq", "section.name:Movies AND typeOfMaterials:Review AND kicker: \("(Critic’s Pick)")"),
         ("sort", "newest"),
         ("page", String(offset))
     ]}

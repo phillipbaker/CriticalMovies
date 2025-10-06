@@ -34,7 +34,7 @@ class CriticsPicksCell: UICollectionViewCell, MovieCell {
         titleLabel.text = movie.title
         descriptionLabel.text = movie.summary
         dateLabel.text = movie.publicationDate?.abbreviatedUppercase() ?? "Unknown Date"
-        reviewerLabel.text = "by \(movie.byline.uppercased())"
+        reviewerLabel.text = movie.byline.uppercased()
     }
     
     private func fetchMovieImage(for movie: Movie) {

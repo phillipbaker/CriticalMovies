@@ -10,7 +10,7 @@ import Foundation
 struct Article: Decodable {
     let byline: Byline
     let headline: Headline
-    let multimedia: [Multimedia?]
+    let multimedia: Multimedia?
     let publicationDate: String
     let summary: String
     let reviewURL: String
@@ -36,11 +36,11 @@ struct Article: Decodable {
         Movie(
             title: headline.title,
             isCriticsPick: mapCriticsPick(),
-            byline: byline.mapToAuthors(),
+            byline: byline.author,
             summary: summary,
             publicationDate: mapPublicationDate(),
             url: reviewURL,
-            image: (Multimedia.mapLargestImage(from: multimedia)?.mapPathToURL())
+            image: multimedia?.image.url
         )
     }
     

@@ -93,7 +93,7 @@ class CriticsPicksControllerTests: XCTestCase {
         
         let apiKey = ArticleSearchAPI.key.value
         
-        let request = URLRequest(url: URL(string: "https://api.nytimes.com/svc/search/v2/articlesearch.json?api-key=\(apiKey)&fq=section_name:Movies%20AND%20type_of_material:Review%20AND%20kicker:%20(Critic%E2%80%99s%20Pick)&sort=newest&page=0")!)
+        let request = URLRequest(url: URL(string: "https://api.nytimes.com/svc/search/v2/articlesearch.json?api-key=\(apiKey)&fq=section.name:Movies%20AND%20typeOfMaterials:Review%20AND%20kicker:%20(Critic%E2%80%99s%20Pick)&sort=newest&page=0")!)
         
         mockURLSession.verifyDataTask(with: request)
     }

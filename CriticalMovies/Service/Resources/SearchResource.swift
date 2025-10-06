@@ -9,7 +9,7 @@ import Foundation
 
 struct SearchResource: ArticleSearchResource {
     var queryItems: [(String, String?)] {[
-        ("fq", "section_name:Movies AND type_of_material:Review"),
+        ("fq", "section.name:Movies AND typeOfMaterials:Review"),
         ("sort", "newest"),
         ("page", String(offset)),
         ("q", searchQuery)
