@@ -39,6 +39,13 @@ class SearchController: UIViewController {
         searchController.searchBar.placeholder = "Search movies..."
         navigationItem.searchController = searchController
     }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if collectionView.movies.isEmpty {
+            searchController.searchBar.becomeFirstResponder()
+        }
+    }
 }
 
 extension SearchController: UISearchBarDelegate {

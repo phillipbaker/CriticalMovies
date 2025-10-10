@@ -8,7 +8,7 @@
 import UIKit
 
 enum SFSymbol {
-    static let film = UIImage(systemName: "film")
+    static let criticsPick = UIImage(systemName: "checkmark.seal")
     static let search = UIImage(systemName: "magnifyingglass")
 }
 

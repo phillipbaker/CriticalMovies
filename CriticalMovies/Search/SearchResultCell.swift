@@ -13,8 +13,8 @@ class SearchResultCell: UICollectionViewCell, MovieCell {
     var onReuse: () -> Void = {}
     var imageView = UIImageView.makeMovieImageView()
     private(set) var titleLabel = UILabel.makeLabel(withTextStyle: .headline)
-    private(set) var descriptionLabel = UILabel.makeLabel(withTextStyle: .callout, andTextColor: .secondaryLabel)
-    private(set) lazy var criticsPickLabel = makeCriticsPickLabel()
+    private(set) var descriptionLabel = UILabel.makeLabel(withTextStyle: .subheadline, andTextColor: .secondaryLabel)
+    private(set) lazy var criticsPickLabel = makeCriticsPickView()
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -61,11 +61,27 @@ class SearchResultCell: UICollectionViewCell, MovieCell {
         imageView.contentMode = .center
     }
     
-    private func makeCriticsPickLabel() -> UILabel {
+    private func makeCriticsPickView() -> UIView {
+        let imageView = UIImageView(image: UIImage(systemName: "checkmark.seal"))
+        imageView.contentMode = .scaleAspectFit
+        imageView.tintColor = .tintColor
+
         let label = UILabel.makeLabel(withTextStyle: .caption1, andTextColor: .tintColor)
-        label.font = label.font.bold()
-        label.text = "Critic’s Pick"
-        return label
+        label.text = "Critic’s Pick".uppercased()
+        
+        let stackView = UIStackView(arrangedSubviews: [imageView, label])
+        stackView.axis = .horizontal
+        stackView.alignment = .center
+        stackView.spacing = 4
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            imageView.widthAnchor.constraint(equalToConstant: 16),
+            imageView.heightAnchor.constraint(equalToConstant: 16),
+            stackView.heightAnchor.constraint(equalToConstant: 16)
+        ])
+        
+        return stackView
     }
     
     private func displayCriticsPickLabel() {
@@ -81,11 +97,11 @@ class SearchResultCell: UICollectionViewCell, MovieCell {
     }
     
     private lazy var titleLabelTopConstraint: NSLayoutConstraint = {
-        titleLabel.topAnchor.constraint(equalTo: imageView.topAnchor, constant: 8)
+        titleLabel.topAnchor.constraint(equalTo: imageView.topAnchor, constant: 12)
     }()
     
     private lazy var criticsPickConstraints: [NSLayoutConstraint] = {[
-        criticsPickLabel.topAnchor.constraint(equalTo: imageView.topAnchor, constant: 8),
+        criticsPickLabel.topAnchor.constraint(equalTo: imageView.topAnchor, constant: 12),
         criticsPickLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
         criticsPickLabel.trailingAnchor.constraint(equalTo: titleLabel.trailingAnchor),
         criticsPickLabel.bottomAnchor.constraint(equalTo: titleLabel.topAnchor, constant: -8)]
@@ -97,7 +113,7 @@ class SearchResultCell: UICollectionViewCell, MovieCell {
         contentView.addSubview(descriptionLabel)
         
         contentView.clipsToBounds = true
-        contentView.layer.cornerRadius = 8
+        contentView.layer.cornerRadius = 20
         contentView.layer.cornerCurve = .continuous
         contentView.backgroundColor = UIColor.descriptionBackground
         
@@ -109,17 +125,17 @@ class SearchResultCell: UICollectionViewCell, MovieCell {
         NSLayoutConstraint.activate([
             imageView.topAnchor.constraint(equalTo: contentView.topAnchor),
             imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            imageView.widthAnchor.constraint(equalToConstant: contentView.bounds.width / 3),
+            imageView.widthAnchor.constraint(equalTo: contentView.widthAnchor, multiplier: 1.0/3.0),
             imageView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
             
             titleLabelTopConstraint,
-            titleLabel.leadingAnchor.constraint(equalTo: imageView.trailingAnchor, constant: 8),
+            titleLabel.leadingAnchor.constraint(equalTo: imageView.trailingAnchor, constant: 12),
             titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
             
             descriptionLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 8),
             descriptionLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
             descriptionLabel.trailingAnchor.constraint(equalTo: titleLabel.trailingAnchor),
-            descriptionLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8)
+            descriptionLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -12)
         ])
     }
 }

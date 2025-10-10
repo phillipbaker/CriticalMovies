@@ -13,11 +13,10 @@ class CriticsPicksCell: UICollectionViewCell, MovieCell {
     var imageView = UIImageView.makeMovieImageView()
     var imageService = ImageService()
     
-    private(set) var titleLabel = UILabel.makeLabel(withTextStyle: .title2)
-    private(set) var dateLabel = UILabel.makeLabel(withTextStyle: .caption1, andTextColor: .tintColor)
-    private(set) var reviewerLabel = UILabel.makeLabel(withTextStyle: .caption1, andTextColor: .tintColor)
-    private(set) var descriptionLabel = UILabel.makeLabel(withTextStyle: .body, andTextColor: .secondaryLabel)
-    private(set) lazy var stackView: UIStackView = makeStackView()
+    private(set) var titleLabel = UILabel.makeLabel(withTextStyle: .headline)
+    private(set) var dateLabel = UILabel.makeLabel(withTextStyle: .caption1, andTextColor: .secondaryLabel)
+    private(set) var bylineLabel = UILabel.makeLabel(withTextStyle: .caption1, andTextColor: .tintColor)
+    private(set) var descriptionLabel = UILabel.makeLabel(withTextStyle: .subheadline, andTextColor: .secondaryLabel)
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -33,8 +32,8 @@ class CriticsPicksCell: UICollectionViewCell, MovieCell {
         fetchMovieImage(for: movie)
         titleLabel.text = movie.title
         descriptionLabel.text = movie.summary
-        dateLabel.text = movie.publicationDate?.abbreviatedUppercase() ?? "Unknown Date"
-        reviewerLabel.text = movie.byline.uppercased()
+        dateLabel.text = movie.publicationDate?.formatted(date: .abbreviated, time: .omitted).uppercased() ?? "Unknown Date"
+        bylineLabel.text = movie.byline.uppercased()
     }
     
     private func fetchMovieImage(for movie: Movie) {
@@ -64,21 +63,15 @@ class CriticsPicksCell: UICollectionViewCell, MovieCell {
         imageView.contentMode = .center
     }
     
-    private func makeStackView() -> UIStackView {
-        let stackView = UIStackView(arrangedSubviews: [reviewerLabel, dateLabel])
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        stackView.distribution = .equalSpacing
-        return stackView
-    }
-    
     private func setupView() {
         contentView.addSubview(imageView)
+        contentView.addSubview(dateLabel)
         contentView.addSubview(titleLabel)
         contentView.addSubview(descriptionLabel)
-        contentView.addSubview(stackView)
+        contentView.addSubview(bylineLabel)
         
         contentView.clipsToBounds = true
-        contentView.layer.cornerRadius = 8
+        contentView.layer.cornerRadius = 20
         contentView.layer.cornerCurve = .continuous
         contentView.backgroundColor = UIColor.descriptionBackground
         
@@ -91,18 +84,22 @@ class CriticsPicksCell: UICollectionViewCell, MovieCell {
             imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
             imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
             
-            titleLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 16),
+            dateLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 16),
+            dateLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: padding),
+            dateLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
+            
+            titleLabel.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 8),
             titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: padding),
-            titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -padding),
+            titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
             
-            descriptionLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: padding),
+            descriptionLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 8),
             descriptionLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: padding),
-            descriptionLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -padding),
+            descriptionLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
             
-            stackView.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: 16),
-            stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: padding),
-            stackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -padding),
-            stackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -16)
+            bylineLabel.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: padding),
+            bylineLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: padding),
+            bylineLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -padding),
+            bylineLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -16)
         ])
     }
 }

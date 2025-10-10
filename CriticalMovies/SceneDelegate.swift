@@ -26,7 +26,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         let criticsPicksTabBarItem = UITabBarItem()
         criticsPicksTabBarItem.title = "Critics’ Picks"
-        criticsPicksTabBarItem.image = SFSymbol.film
+        criticsPicksTabBarItem.image = SFSymbol.criticsPick
         criticsPicksNC.tabBarItem = criticsPicksTabBarItem
 
         let searchVC = SearchController(
