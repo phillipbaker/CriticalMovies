@@ -36,6 +36,7 @@
 		F8AA7CD326F9FD7800E822C5 /* Movie.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8AA7CD226F9FD7800E822C5 /* Movie.swift */; };
 		F8B431992840C19D00E76723 /* UIImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B431982840C19D00E76723 /* UIImageView.swift */; };
 		F8BC0F9B278EF34000700353 /* UIFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8BC0F9A278EF34000700353 /* UIFont.swift */; };
+		F8BDC2292E9AC1E1000605EA /* film-icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = F8BDC2282E9AC1E1000605EA /* film-icon.icon */; };
 		F8C43DF2279EE3F1009252A0 /* Multimedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C43DF1279EE3F1009252A0 /* Multimedia.swift */; };
 		F8C43DF4279EF688009252A0 /* MovieReviewServiceImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C43DF3279EF688009252A0 /* MovieReviewServiceImpl.swift */; };
 		F8C46B1D27A7EF20004C0829 /* UILabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C46B1C27A7EF20004C0829 /* UILabel.swift */; };
@@ -89,6 +90,7 @@
 		F8AA7CD226F9FD7800E822C5 /* Movie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Movie.swift; sourceTree = "<group>"; };
 		F8B431982840C19D00E76723 /* UIImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIImageView.swift; sourceTree = "<group>"; };
 		F8BC0F9A278EF34000700353 /* UIFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIFont.swift; sourceTree = "<group>"; };
+		F8BDC2282E9AC1E1000605EA /* film-icon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "film-icon.icon"; sourceTree = "<group>"; };
 		F8C43DF1279EE3F1009252A0 /* Multimedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Multimedia.swift; sourceTree = "<group>"; };
 		F8C43DF3279EF688009252A0 /* MovieReviewServiceImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieReviewServiceImpl.swift; sourceTree = "<group>"; };
 		F8C46B1C27A7EF20004C0829 /* UILabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UILabel.swift; sourceTree = "<group>"; };
@@ -168,6 +170,7 @@
 				F849F1B626FCAF77008A2136 /* Constants.swift */,
 				F8473EF426F9E69400931D2E /* Assets.xcassets */,
 				F8473EF626F9E69400931D2E /* LaunchScreen.storyboard */,
+				F8BDC2282E9AC1E1000605EA /* film-icon.icon */,
 				F8473EF926F9E69400931D2E /* Info.plist */,
 			);
 			path = CriticalMovies;
@@ -352,6 +355,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F8473EF826F9E69400931D2E /* LaunchScreen.storyboard in Resources */,
+				F8BDC2292E9AC1E1000605EA /* film-icon.icon in Resources */,
 				F8473EF526F9E69400931D2E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -559,8 +563,9 @@
 		F8473EFD26F9E69400931D2E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "film-icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = H5BFNRJ7J5;
@@ -586,8 +591,9 @@
 		F8473EFE26F9E69400931D2E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "film-icon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = H5BFNRJ7J5;
